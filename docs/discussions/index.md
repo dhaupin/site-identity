@@ -18,4 +18,4 @@ One post per release, named `announcing-vX.Y.Z.md`, living in `docs/discussions/
 
 ## The index
 
-Add a row here for each release post as it ships.
+- [Announcing v0.9.0](/site-identity/discussions/announcing-v0.9.0/) - the first cut: four exports, the checks the family learned from broken deploys, and a phone as the publisher.

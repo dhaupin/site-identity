@@ -118,7 +118,7 @@ export default {
     { label: 'Why', to: '/why', group: 'site' },
     { label: 'What', to: '/what', group: 'site' },
     { label: 'How', to: '/how', group: 'site' },
-    { label: 'Kit', to: '/kit', group: 'site' },
+    { label: 'Family', to: '/family', group: 'site' },
     ...(npmUrl ? [{ label: 'npm', href: npmUrl, group: 'out' }] : []),
     { label: 'GitHub', href: 'https://github.com/dhaupin/site-identity', group: 'out' },
   ],
@@ -187,6 +187,16 @@ export default {
         title: 'Style guide - every primitive the shell ships',
         description:
           'Color, type, forms, feedback, overlays, media, tooltips, and icons on one page: the theme as a contract you can look at.',
+      },
+    },
+    {
+      path: '/family',
+      priority: '0.6',
+      changefreq: 'monthly',
+      meta: {
+        title: 'The struct family - shell, engine, docs layer',
+        description:
+          'coreforge stamps the site, prestruct prerenders it, freestruct publishes the docs, and all three read the identity this package validates.',
       },
     },
     {

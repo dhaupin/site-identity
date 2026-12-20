@@ -54,6 +54,12 @@ Types land in 1.0.0; 0.9 is the contract.
 
 ## Part of the struct family
 
-`site-identity` is one small piece of [Creadev](https://creadev.org)'s struct family - shells, engines and packs that share one identity instead of copying it. Start at [creadev.org](https://creadev.org), or read the docs at <https://docs.creadev.org/site-identity>.
+`site-identity` is one small piece of [Creadev](https://creadev.org)'s struct family - shells, engines and packs that share one identity instead of copying it. The three it sits between:
+
+- [coreforge](https://coreforge.creadev.org) - the shell a site is stamped from; `create` asks for this identity and every later verb reads it.
+- [prestruct](https://prestruct.creadev.org) - the prerender engine; its config is an adapter over the identity file.
+- [freestruct](https://freestruct.creadev.org) - the docs layer; its `_config.yml` is generated from the identity by `coreforge sync`.
+
+Start at [creadev.org](https://creadev.org), or read the docs at <https://docs.creadev.org/site-identity/>. The deploy runbook is [docs/deploy.md](./docs/deploy.md).
 
 MIT.

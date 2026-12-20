@@ -30,4 +30,6 @@ export default defineSite({
 
 `defineSite()` throws with every error named, so a wrong identity fails the build that imports it. If a reader loads the file another way, [validate it in a test](/site-identity/api/).
 
-Next: the [API reference](/site-identity/api/), and [how this package releases](/site-identity/release/).
+Next: the [API reference](/site-identity/api/), [how to deploy it](/site-identity/deploy/), and [how this package releases](/site-identity/release/).
+
+The rest of the family it belongs to - the shell that stamps the site, the engine that prerenders it, and the docs layer it publishes - is on [the family page](/site-identity/family/).

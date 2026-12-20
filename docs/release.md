@@ -10,7 +10,9 @@ nav_order: 3
 
 The package publishes to npm through the coreforge release lane (`.github/workflows/publish.yml`). The first version is manual on purpose: Trusted Publishing needs the package to exist before npm can bind a publisher to it.
 
-## 0.9.0 - manual, from a phone
+## 0.9.0 - manual, from a phone (shipped 2026-12-20)
+
+0.9.0 is on npm: it was published by hand from a phone, and the recipe below is the one that cut it. The lane stays in the tree because a retry, or a package whose first cut has to happen again, needs the same door.
 
 The phone lane is `scripts/ship-from-download.cjs`. It stages a GitHub zip into the Termux home, installs, and publishes with a token that never lands in a file or in the log:
 

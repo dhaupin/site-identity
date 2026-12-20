@@ -88,8 +88,8 @@ const site = {
       "group": "site"
     },
     {
-      "label": "Kit",
-      "to": "/kit",
+      "label": "Family",
+      "to": "/family",
       "group": "site"
     },
     {
@@ -158,6 +158,15 @@ const site = {
       "meta": {
         "title": "Style guide - every primitive the shell ships",
         "description": "Color, type, forms, feedback, overlays, media, tooltips, and icons on one page: the theme as a contract you can look at."
+      }
+    },
+    {
+      "path": "/family",
+      "priority": "0.6",
+      "changefreq": "monthly",
+      "meta": {
+        "title": "The struct family - shell, engine, docs layer",
+        "description": "coreforge stamps the site, prestruct prerenders it, freestruct publishes the docs, and all three read the identity this package validates."
       }
     },
     {
