@@ -2,7 +2,7 @@
 
 Two things in one repo: a zero-dependency npm package that validates a site's identity file, and the site that documents it. The package is versioned and published; the site is stamped from the [coreforge](https://coreforge.creadev.org) shell (1.10.0) and left in place, so the repo proves the contract it ships.
 
-**Why it exists:** so the three family consumers read one identity instead of three copies of it. coreforge (the shell), freestruct (the docs lane) and prestruct (the prerenderer) each declare their own site facts today; the point of this package is that `site.config.js` is the single declaration and each of them funnels through it. The package ships first so the funnel can be built against a validated, typed contract rather than a convention.
+**Why it exists:** so the three family consumers read one identity instead of three copies of it. coreforge (the shell), freestruct (the docs lane) and prestruct (the prerenderer) each declare their own site facts today; the point of this package is that `site.config.js` is the single declaration and each of them funnels through it. The package shipped first so the funnel could be built against a validated, typed contract rather than a convention, and as of 2026-12-20 all three read it: each tree carries a `site.config.js`, pins `site-identity` as an exact devDependency, and runs a leg that holds the file each engine actually reads to that declaration (coreforge's `web/ssr.config.js`, freestruct's `docs/freestruct.config.yml` + `_config.yml`, prestruct's `example/ssr.config.js` + `_config.yml`).
 
 Humans are the primary audience. This file is the agent cheat sheet: the rules that were each paid for in a real bug, the commands, and where the seams are.
 
