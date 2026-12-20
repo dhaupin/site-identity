@@ -20,8 +20,17 @@ docs/discussions/     one announcing-vX.Y.Z.md per release, plus its index
 scripts/task_ids.py   the task key tool (family grammar, this repo's lanes)
 scripts/ship-from-download.cjs  the phone publish lane
 labs/TASKS.md         the rolling work log - append every session
+labs/.eyes/           the visual memory: eyestruct's pin + route matrix + ledger
 .coreforge/stamp.json the shell's receipt (version + per-file hashes); `update` reads it
 ```
+
+## The suite launcher
+
+`apps` in the identity feeds BOTH headers - the landing's `AppsMenu.jsx` (a Popover, left of the burger) and the docs' `apps-menu.html` include (via the `apps` block `sync` writes into `docs/_config.yml`). An empty list renders nothing. The entries are the family roster's, transcribed from govstruct's rendered payload (`govstruct render apps`), not invented: the same 20 members every sibling site carries, with this site placed after `coreforge` - the shell that reads it first. Adding a member is a roster change upstream (railyard owns the roster, govstruct renders it), then a re-render here.
+
+## Visual memory
+
+`labs/.eyes/` is eyestruct's memory: `manifest.yml` (the pin canon must be cut in + the route x viewport x theme matrix) and `ledger.json` (append-only rows). The `test.yml` slot wakes on the manifest and runs `eyestruct gate` - browserless, read-only, exit 1 on unexplained drift. Canon is CI-cut by the family's ratify lane; a local capture is a proposal, never canon.
 
 ## House rules
 
