@@ -78,6 +78,12 @@ jobs:
       - name: packstruct lint packs/
         run: npm run lint:packs
 
+      # Task keys (T<number>-<LANE>-<nonce>): duplicate keys, a base key with
+      # two nonces, a recent key with no lane or no nonce, or an artifact in
+      # labs/reports or labs/data with no row in labs/TASKS.md.
+      - name: Task keys (npm run lint:tasks)
+        run: npm run lint:tasks
+
       # crashtest: armed, but wakes only when YOUR site has a target. `crashtest
       # run` with no crashtest.config.js is a hard exit 2 (missing config = "the
       # run is wrong", never a pass), so the arm gate is the config's existence.
@@ -118,12 +124,11 @@ jobs:
       # filename in prose dies here instead of in a scraper. The budget is
       # zero: the voice rules report as warns by default, and this lane is
       # where they become errors.
-      - name: poststruct audit web/dist (the shipped tree)
-        if: ${{ hashFiles('web/package.json') != '' }}
-        run: |
-          printf '{"packs":["node_modules/poststruct/packs/public/prose"]}\n' > poststruct.config.json
-          node node_modules/poststruct/bin/cli.mjs audit web/dist --max-warnings 0
-
+      # The shipped-tree audit is the `coreforge check` SHIPPED gate below:
+      # it arms the prose pack from a throwaway cwd and never writes a config
+      # into the repo. Running poststruct here as well used to leave a
+      # poststruct.config.json behind, and the gate then read it and saw the
+      # same pack twice (poststruct refuses a duplicate path).
       # The tree gate over YOUR source: routes/sitemap agreement, the head
       # contract, token and theme-pack ownership, a11y and contrast, icons,
       # forms, media, overlays, docs frontmatter/links/style, language. It
@@ -145,3 +150,18 @@ jobs:
         run: cd docs && bundle exec jekyll build
         env:
           JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # check-head runs over the bytes Jekyll emitted, BEFORE freestruct: it
+      # refuses the split signature (an unclosed comment before </head>), which
+      # is exactly what would move freestruct's injection anchor into the
+      # comment. That failure is only visible pre-injection, so this is the one
+      # place it can be caught.
+      #
+      # poststruct is deliberately NOT run here. The docs layout carries title +
+      # description only; canonical, OG, Twitter and JSON-LD are freestruct's
+      # missing-only surface, filled after the bake in the docs lane. Auditing
+      # raw docs/_site therefore reports 28 missing-tag warnings on pages that
+      # are complete as deployed - a false red. The audit that grades the docs
+      # bytes runs in the deploy lane, after freestruct, on the same commits.
+      - name: Docs head audit (check-head over docs/_site)
+        run: node node_modules/coreforge/lib/gates/check-head.cjs --root . --dist docs/_site

@@ -18,7 +18,7 @@ The copies are correct on the day they are written and wrong by the third releas
 
 ## What one file changes
 
-`site.config` is the smallest version of the fix: the identity is an object, the object is validated once, and every reader imports it.
+`site-identity` is the smallest version of the fix: the identity is an object, the object is validated once, and every reader imports it.
 
 - **The rules are stated where the file is written**, not discovered at deploy time.
 - **Every error names its field**, and all of them are reported together.

@@ -14,6 +14,7 @@ import Kit from './Kit.jsx'
 import Why from './Why.jsx'
 import What from './What.jsx'
 import How from './How.jsx'
+import Family from './Family.jsx'
 
 export const routes = [
   { path: '/', element: <Home /> },
@@ -23,4 +24,5 @@ export const routes = [
   { path: '/why', element: <Why /> },
   { path: '/what', element: <What /> },
   { path: '/how', element: <How /> },
+  { path: '/family', element: <Family /> },
 ]

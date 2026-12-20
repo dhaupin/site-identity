@@ -2,17 +2,17 @@
 # Hand edits here are drift and fail `npm run sync:check`.
 
 site:
-  name: Site Config
-  # ORIGIN ONLY - no path. Page paths carry "" via basePath
+  name: Site Identity
+  # ORIGIN ONLY - no path. Page paths carry /site-identity via basePath
   # (below); putting the path here too makes the engine join host+path+slug and
   # the strict link check resolve the prefix as a directory (freestruct#32).
-  url: https://docs.site.config.creadev.org
+  url: https://docs.creadev.org
   description: "defineSite() - the identity contract the shell, the prerenderer and the docs builder all read: validate one file, default the rest, never copy it three times."
 
 # The deploy path the output tree is served under (Jekyll's baseurl). freestruct
 # strips it from root-absolute hrefs so the strict link check resolves a
-# "" href against the tree, not the prefix as a directory.
-basePath: ""
+# /site-identity href against the tree, not the prefix as a directory.
+basePath: /site-identity
 
 # The baked output tree (discovered by freestruct from docs/).
 outputDir: _site
@@ -30,7 +30,7 @@ breadcrumb: true
 # injected Organization JSON-LD block (the engine edition template carries the
 # {{authorJson}} seam).
 author:
-  name: site.config
+  name: site-identity
   url: https://github.com/dhaupin
 
 # Maintainer identity - custom JSON-LD appended after the built-in
@@ -38,8 +38,8 @@ author:
 jsonLd:
   - "@type": Person
     name: dhaupin
-    url: https://github.com/dhaupin/site.config
-    jobTitle: Site Config maintainer
+    url: https://github.com/dhaupin/site-identity
+    jobTitle: Site Identity maintainer
 
 twitter:
   card: summary_large_image

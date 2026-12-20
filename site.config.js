@@ -14,7 +14,7 @@
  * Node loads `.js` by the tree's module type, so the wrong shape for the tree
  * is a parse error. The shell reads both (coreforge#218).
  *
- * Named site.config.js, not site.config.config.js, on purpose: the config is
+ * Named site.config.js, not site-identity.config.js, on purpose: the config is
  * named for the CONCERN (the site), never the tool. prestruct reads
  * web/ssr.config.js and freestruct discovers docs/freestruct.config.yml - both
  * engine-owned, both DERIVED here. Since freestruct's 1.6 release the YAML
@@ -30,36 +30,36 @@
  * identity (ssr.config.js, webmanifest) come from ONE block below, so
  * the landing and the docs cannot disagree about who they are.
  */
-const npmUrl = 'https://www.npmjs.com/package/site.config'
+const npmUrl = 'https://www.npmjs.com/package/site-identity'
 
 export default {
   // --- identity -----------------------------------------------------------
-  name: 'Site Config',
-  wordmark: { accent: 'site', rest: '.config' },
+  name: 'Site Identity',
+  wordmark: { accent: 'site', rest: '-identity' },
   badge: '',
   tagline: 'One site identity, validated once.',
   description:
     'defineSite() - the identity contract the shell, the prerenderer and the docs builder all read: validate one file, default the rest, never copy it three times.',
-  url: 'https://site.config.creadev.org',
+  url: 'https://site-identity.creadev.org',
   docsOnly: false,
   // Which registries this tree publishes to: npm is the default, and the
   // publish lane is rendered from the set.
   // refuseZero: the 0.x publish refusal, opt-in. Off, because most projects
   // start at 0.x and the refusal was a family policy, not a safety property.
-  release: { publishers: ['npm'], refuseZero: false },
-  repo: 'https://github.com/dhaupin/site.config',
+  release: { publishers: ['npm'], refuseZero: false, tagTrigger: true },
+  repo: 'https://github.com/dhaupin/site-identity',
   npm: npmUrl,
   author: 'dhaupin',
   license: 'MIT',
   keywords:
-    'site, config, schema, identity, defineConfig, struct',
+    'site, identity, config, schema, defineSite, struct',
 
   // AI-crawler policy: prestruct writes dist/robots.txt from this block.
   robots: { aeo: { aiBots: 'allow' } },
 
   // The maker line + org (footer + the docs layout's provenance row).
-  maker: { label: 'site.config', url: 'https://github.com/dhaupin' },
-  org: { name: 'site.config', url: 'https://github.com/dhaupin' },
+  maker: { label: 'site-identity', url: 'https://github.com/dhaupin' },
+  org: { name: 'site-identity', url: 'https://github.com/dhaupin' },
 
   // --- docs ---------------------------------------------------------------
   // docsUrl is the full public docs URL; docsHost is the Jekyll `url` (the
@@ -73,10 +73,10 @@ export default {
 
   docs: {
     enabled: true,
-    title: 'Site Config docs',
-    url: 'https://docs.site.config.creadev.org',
-    host: 'https://docs.site.config.creadev.org',
-    baseurl: '',
+    title: 'Site Identity docs',
+    url: 'https://docs.creadev.org/site-identity',
+    host: 'https://docs.creadev.org',
+    baseurl: '/site-identity',
   },
 
   // --- theme --------------------------------------------------------------
@@ -118,9 +118,9 @@ export default {
     { label: 'Why', to: '/why', group: 'site' },
     { label: 'What', to: '/what', group: 'site' },
     { label: 'How', to: '/how', group: 'site' },
-    { label: 'Kit', to: '/kit', group: 'site' },
+    { label: 'Family', to: '/family', group: 'site' },
     ...(npmUrl ? [{ label: 'npm', href: npmUrl, group: 'out' }] : []),
-    { label: 'GitHub', href: 'https://github.com/dhaupin/site.config', group: 'out' },
+    { label: 'GitHub', href: 'https://github.com/dhaupin/site-identity', group: 'out' },
   ],
   // Footer-only extras (legal + provenance). Keep legal labels smaller than
   // the nav; provenance links belong in the footer, not the header.
@@ -132,7 +132,29 @@ export default {
   // --- suite launcher -----------------------------------------------------
   // One list feeds both headers; the launcher sits LEFT of the burger.
   // A site with no suite ships an empty list and renders nothing.
-  apps: [],
+  apps: [
+    { id: "vant", name: "Vant", url: "https://vant.creadev.org", blurb: "The agent OS that remembers its own work: a git-backed brain served over MCP, governed like any member." },
+    { id: "coreforge", name: "Coreforge", url: "https://coreforge.creadev.org", blurb: "The site rig: one config file, four verbs, two surfaces, zero hand-editing of brand data." },
+    { id: "site-identity", name: "Site Identity", url: "https://site-identity.creadev.org", blurb: "The identity contract: one validated site config, read by the shell, the prerenderer and the docs layer." },
+    { id: "monoforge", name: "Monoforge", url: "https://monoforge.creadev.org", blurb: "The stamp: new, cut, doctor, and lock, so a repo is born from proven blocks with its truth slots filled." },
+    { id: "crashtest", name: "Crashtest", url: "https://crashtest.creadev.org", blurb: "Adversarial in-process QA: seeded campaigns whose verdicts refuse new exploits by name." },
+    { id: "eyestruct", name: "Eyestruct", url: "https://eyestruct.creadev.org", blurb: "Deterministic look and diff over the rendered surface, with committed visual memory in labs/.eyes/." },
+    { id: "poststruct", name: "Poststruct", url: "https://poststruct.creadev.org", blurb: "Audit over what shipped: baked HTML, links, i18n, and feeds, plus the family voice module." },
+    { id: "govstruct", name: "Govstruct", url: "https://govstruct.creadev.org", blurb: "The controller layer: one manifest of members, one render surface per shape, one doctor that verifies suite truth." },
+    { id: "memstruct", name: "Memstruct", url: "https://memstruct.creadev.org", blurb: "The memory interchange: one record format and one merge contract, so any two memory systems exchange memory without a rewrite." },
+    { id: "gamestruct", name: "Gamestruct", url: "https://gamestruct.creadev.org", blurb: "One semantic tree, two lanes: the same named, role-tagged nodes serve a human on a screen reader and a machine agent, with one event stream." },
+    { id: "prestruct", name: "Prestruct", url: "https://prestruct.creadev.org", blurb: "Build-time prerendering and structured-data injection: one baked page per route, one sitemap." },
+    { id: "freestruct", name: "Freestruct", url: "https://freestruct.creadev.org", blurb: "The after-build SEO layer: runs and injects over the baked output, basePath aware." },
+    { id: "gistory", name: "Gistory", url: "https://gistory.creadev.org", blurb: "The prompt keeper and the prototype factory: staging trees plus the ferry that lands proven blocks." },
+    { id: "stegoframe", name: "Stegoframe", url: "https://stegoframe.creadev.org", blurb: "A steganography frame for carrying payloads inside images." },
+    { id: "audithole", name: "Audithole", url: "https://audithole.creadev.org", blurb: "A hole to drop an audit through: inspect what a build shipped." },
+    { id: "migrare", name: "Migrare", url: "https://migrare.creadev.org", blurb: "A migration tool, parked: the work is on hold and the rebrand is deferred, so it stays a status, not a removal." },
+    { id: "packstruct", name: "Packstruct", url: "https://packstruct.creadev.org", blurb: "The shared /packs spec and its zero-dependency lint CLI; one manifest, entry, and lifecycle contract." },
+    { id: "creadev", name: "Creadev.org", url: "https://creadev.org", blurb: "The shop and the home site: the reference deployment every other member is proven against." },
+    { id: "synmergia", name: "Synmergia", url: "https://synmergia.com", blurb: "The reference deployment: 55 families, 344 edges; the runtime loader, the authoring baseline and the public Codex all read the declaration. Its agents rename the existing /web before joining the shell." },
+    { id: "tresridge", name: "Tresridge", url: "https://tresridge.creadev.org", blurb: "The .tres relation standard: one edge grammar, one resolution contract, many hosts. Speaks packstruct v1 as both host and producer." },
+    { id: "railyard", name: "Railyard", url: "https://railyard.creadev.org", blurb: "The composer and the real factory: declares the suite, holds the mount registry, dispatches work across it." },
+  ],
 
   // --- routes -------------------------------------------------------------
   // One entry per Route in web/src/AppLayout.jsx; drives the sitemap, the
@@ -144,7 +166,7 @@ export default {
       priority: '1.0',
       changefreq: 'monthly',
       meta: {
-        title: 'site.config',
+        title: 'site-identity',
         description:
           'defineSite() - the identity contract the shell, the prerenderer and the docs builder all read: validate one file, default the rest, never copy it three times.',
       },
@@ -190,12 +212,22 @@ export default {
       },
     },
     {
+      path: '/family',
+      priority: '0.6',
+      changefreq: 'monthly',
+      meta: {
+        title: 'The struct family - shell, engine, docs layer',
+        description:
+          'coreforge stamps the site, prestruct prerenders it, freestruct publishes the docs, and all three read the identity this package validates.',
+      },
+    },
+    {
       path: '/terms',
       priority: '0.3',
       changefreq: 'yearly',
       meta: {
-        title: 'Terms | site.config',
-        description: 'Terms of use for the shell and this site: what you may build with it, and the warranty it does not carry.',
+        title: 'Terms | site-identity',
+        description: 'The package is MIT and this site is documentation served as-is - the whole agreement, in two paragraphs.',
       },
     },
     {
@@ -203,8 +235,8 @@ export default {
       priority: '0.3',
       changefreq: 'yearly',
       meta: {
-        title: 'Privacy | site.config',
-        description: 'What this site collects: nothing hidden, no tracking states to find, and no third-party script reading your page.',
+        title: 'Privacy | site-identity',
+        description: 'No account, no analytics script, no cookies: two localStorage keys hold your theme, and the hosts keep their own request logs.',
       },
     },
   ],

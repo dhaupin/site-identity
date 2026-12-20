@@ -1,12 +1,16 @@
 {
-  "name": "site.config",
+  "name": "site-identity",
   "private": false,
-  "version": "0.9.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "defineSite() - one site identity contract: validate the file, default the rest, read it from the shell, the prerenderer and the docs builder.",
-  "main": "./lib/site.config.mjs",
+  "main": "./lib/site-identity.mjs",
   "exports": {
-    ".": "./lib/site.config.mjs"
+    ".": {
+      "types": "./lib/site-identity.d.ts",
+      "import": "./lib/site-identity.mjs",
+      "default": "./lib/site-identity.mjs"
+    }
   },
   "files": [
     "lib"
@@ -21,13 +25,13 @@
   ],
   "author": "dhaupin",
   "license": "MIT",
-  "homepage": "https://site.config.creadev.org",
+  "homepage": "https://site-identity.creadev.org",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dhaupin/site.config.git"
+    "url": "git+https://github.com/dhaupin/site-identity.git"
   },
   "bugs": {
-    "url": "https://github.com/dhaupin/site.config/issues"
+    "url": "https://github.com/dhaupin/site-identity/issues"
   },
   "scripts": {
     "test": "node --test",
@@ -42,7 +46,9 @@
     "update": "coreforge update",
     "update:check": "coreforge update --check",
     "prepublishOnly": "npm test && npm run check && npm run sync:check",
-    "doctor": "coreforge doctor"
+    "doctor": "coreforge doctor",
+    "task:id": "python3 scripts/task_ids.py next --lane SI",
+    "lint:tasks": "python3 scripts/task_ids.py check"
   },
   "engines": {
     "node": ">=20.19"
@@ -51,5 +57,6 @@
     "coreforge": "1.9.0",
     "packstruct": "1.1.5",
     "poststruct": "1.6.0"
-  }
+  },
+  "types": "./lib/site-identity.d.ts"
 }

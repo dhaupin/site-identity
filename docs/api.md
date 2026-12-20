@@ -12,7 +12,7 @@ Four exports, no runtime.
 
 ## `defineSite(config)`
 
-Validates, defaults, returns. Throws a `site.config: N error(s):` error listing every failure when the config is invalid.
+Validates, defaults, returns. Throws a `site-identity: N error(s):` error listing every failure when the config is invalid.
 
 ```js
 const site = defineSite({ name: 'acme', url: 'https://acme.example.com' })
@@ -34,13 +34,14 @@ validateSite({ name: '', url: 'acme.example.com' })
 ### The checks
 
 - `name`: required, a non-empty string.
-- `url`: required, an http(s) origin.
+- `url`: required, an http(s) origin. A trailing slash is refused with the fix in the message, because the origin is what the canonical tags are built from.
 - `description` / `author`: non-empty when present.
 - `repo`: an http(s) URL when present.
 - `docs.host`: an http(s) origin. The scheme is required, because a scheme-less host turns every internal doc link into a broken relative path.
 - `docs.baseurl`: `""` (a root mount) or `/sub` (a deploy path); no trailing slash.
 - `docs.url`: an http(s) URL when present.
 - `docs`: needs a `host` or a `url`.
+- `docs.baseurl`: when `docs.host` is given and no baseurl is, the name must slug to something - a name with no ASCII letters or digits would default the path to `/`, so that case asks for an explicit `docs.baseurl`.
 - `nav[i]`: a `label` and a `to` or an `href`.
 - `routes[i].path`: starts with `/`.
 
@@ -59,8 +60,19 @@ The defaults alone, for a reader that owns its own merge:
 
 ## `slug(name)`
 
-Lowercase, non-alphanumerics collapsed to `-`, no leading or trailing dash: `site.config` becomes `site-config`.
+Lowercase, non-alphanumerics collapsed to `-`, no leading or trailing dash: `Site Identity` becomes `site-identity`.
 
 ## Types
 
-0.9.0 ships the contract as JavaScript. The TypeScript declarations land in 1.0.0.
+The package ships its own declarations (`lib/site-identity.d.ts`), wired through the `types` condition in `exports`, so an editor completes the field names with no `@types` package to install:
+
+```ts
+import { defineSite, type SiteConfig, type DefinedSite } from 'site-identity'
+
+const config: SiteConfig = { name: 'acme', url: 'https://acme.example.com' }
+const site: DefinedSite = defineSite(config)
+site.description // string - the default is filled
+site.docs?.url   // string | undefined - only when a docs block was given
+```
+
+`name` and `url` are required at the type level as they are at runtime. Every interface carries an index signature, because a site's identity holds brand data this package does not own: an extra key passes through and only the fields the package reads are named.

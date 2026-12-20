@@ -1,11 +1,11 @@
-# site.config
+# site-identity
 
 One site identity, validated once.
 
-A site is built by more than one tool: a shell that stamps it, a prerenderer that turns it into pages, a docs builder that serves its reference. They all need to know the same few things - the name, the URL, where the docs live, what the nav says - and by default each one is told separately. `site.config` is the one file they read.
+A site is built by more than one tool: a shell that stamps it, a prerenderer that turns it into pages, a docs builder that serves its reference. They all need to know the same few things - the name, the URL, where the docs live, what the nav says - and by default each one is told separately. The identity is the one file they read, and `site-identity` is the package that states its contract.
 
 ```js
-import { defineSite } from 'site.config'
+import { defineSite } from 'site-identity'
 
 export default defineSite({
   name: 'acme',
@@ -22,9 +22,9 @@ export default defineSite({
 
 ## What it checks
 
-- `name` and `url` are the identity: both required, and the URL must be an http(s) origin.
+- `name` and `url` are the identity: both required, and the URL must be an http(s) origin with no trailing slash.
 - `docs.host` must carry its scheme. A scheme-less host turns every internal doc link into a broken relative path, and that failure lands at deploy time, far from the typo.
-- `docs.baseurl` is `""` for a root mount or `/sub` for a deploy path - never a trailing slash.
+- `docs.baseurl` is `""` for a root mount or `/sub` for a deploy path - never a trailing slash. Left unset it defaults to `/<slug(name)>`, so a name that slugs to nothing has to say the path itself.
 - `nav` entries need a `label` and a `to` (an internal route) or an `href` (an external surface).
 - `routes` entries need a `path` that starts with `/`.
 
@@ -50,10 +50,16 @@ A value you set is never replaced.
 - `defaultsFor(config)` - just the defaults, for a reader that owns its own merge.
 - `slug(name)` - the path segment the docs default uses.
 
-Types land in 1.0.0; 0.9 is the contract.
+TypeScript declarations ship with the package: the four functions, `SiteConfig`, `SiteDefaults` and `DefinedSite`, with `name` and `url` required at the type level too.
 
 ## Part of the struct family
 
-`site.config` is one small piece of [Creadev](https://creadev.org)'s struct family - shells, engines and packs that share one identity instead of copying it. Start at [creadev.org](https://creadev.org), or read the docs at <https://docs.site.config.creadev.org>.
+`site-identity` is one small piece of [Creadev](https://creadev.org)'s struct family - shells, engines and packs that share one identity instead of copying it. The three it sits between:
+
+- [coreforge](https://coreforge.creadev.org) - the shell a site is stamped from; `create` asks for this identity and every later verb reads it.
+- [prestruct](https://prestruct.creadev.org) - the prerender engine; its config is an adapter over the identity file.
+- [freestruct](https://freestruct.creadev.org) - the docs layer; its `_config.yml` is generated from the identity by `coreforge sync`.
+
+Start at [creadev.org](https://creadev.org), or read the docs at <https://docs.creadev.org/site-identity/>. The deploy runbook is [docs/deploy.md](./docs/deploy.md).
 
 MIT.

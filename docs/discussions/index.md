@@ -2,7 +2,7 @@
 permalink: discussions/
 layout: default
 title: Release Posts
-description: Release posts for site.config.
+description: Release posts for site-identity.
 ---
 
 # Release posts
@@ -18,4 +18,5 @@ One post per release, named `announcing-vX.Y.Z.md`, living in `docs/discussions/
 
 ## The index
 
-Add a row here for each release post as it ships.
+- [Announcing v0.9.0](/site-identity/discussions/announcing-v0.9.0/) - the first cut: four exports, the checks the family learned from broken deploys, and a phone as the publisher.
+- [Announcing v1.0.0](/site-identity/discussions/announcing-v1.0.0/) - the typed cut: declarations for the four exports, a tag-triggered OIDC lane, and two edges found before the release.

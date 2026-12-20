@@ -1,6 +1,6 @@
 {
-  "name": "Site Config",
-  "short_name": "Site Config",
+  "name": "Site Identity",
+  "short_name": "Site Identity",
   "description": "defineSite() - the identity contract the shell, the prerenderer and the docs builder all read: validate one file, default the rest, never copy it three times.",
   "start_url": "/",
   "display": "standalone",

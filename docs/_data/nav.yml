@@ -6,12 +6,25 @@
   items:
   - title: Overview
     url: /
+  - title: Why one identity
+    url: /why/
+  - title: What it does
+    url: /what/
+  - title: How to adopt
+    url: /how/
 
 - title: Reference
   items:
   - title: API
     url: /api/
+  - title: Deploy
+    url: /deploy/
   - title: Release
     url: /release/
-  - title: CLI
-    url: /shell-cli/
+
+- title: About
+  items:
+  - title: The struct family
+    url: /family/
+  - title: Release posts
+    url: /discussions/

@@ -12,13 +12,13 @@ nav_order: 6
 ## 1. Install
 
 ```bash
-npm install site.config
+npm install site-identity
 ```
 
 ## 2. Wrap your identity
 
 ```js
-import { defineSite } from 'site.config'
+import { defineSite } from 'site-identity'
 
 export default defineSite({
   name: 'acme',
@@ -40,7 +40,7 @@ A config that is wrong is wrong at import time, which means it fails the build t
 ```js
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { validateSite } from 'site.config'
+import { validateSite } from 'site-identity'
 import site from '../site.config.js'
 
 test('the site identity is valid', () => {

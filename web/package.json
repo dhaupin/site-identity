@@ -1,9 +1,9 @@
 {
-  "name": "site.config-site",
+  "name": "site-identity-site",
   "private": true,
-  "version": "0.9.0",
+  "version": "1.0.0",
   "type": "module",
-  "description": "site.config site",
+  "description": "site-identity site",
   "scripts": {
     "dev": "vite",
     "build": "prestruct build",
