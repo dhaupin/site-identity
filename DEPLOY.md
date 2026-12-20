@@ -29,9 +29,11 @@ cd web && rm -rf node_modules dist && npm ci && npm run build
 Verify a deploy:
 
 ```bash
-curl -sI https://site-identity.creadev.org/ | head -3                          # 200 + the CSP from _headers
-curl -s -o /dev/null -w '%{http_code}\n' https://site-identity.creadev.org/kit # 200, served directly
+curl -sI https://site-identity.creadev.org/ | head -3                            # 200 + the CSP from _headers
+curl -s -o /dev/null -w '%{http_code}\n' https://site-identity.creadev.org/kit/ # 200, the prerendered route
 ```
+
+Cloudflare's Pretty URLs answers `/kit` with a 308 to `/kit/` - that is the trailing-slash normalization, not the SPA fallback loop, and it is why `_redirects` carries no `/* /index.html 200` rule.
 
 ## The docs (GitHub Pages, the shared freestruct lane)
 
