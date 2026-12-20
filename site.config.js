@@ -14,7 +14,7 @@
  * Node loads `.js` by the tree's module type, so the wrong shape for the tree
  * is a parse error. The shell reads both (coreforge#218).
  *
- * Named site.config.js, not site.config.config.js, on purpose: the config is
+ * Named site.config.js, not site-identity.config.js, on purpose: the config is
  * named for the CONCERN (the site), never the tool. prestruct reads
  * web/ssr.config.js and freestruct discovers docs/freestruct.config.yml - both
  * engine-owned, both DERIVED here. Since freestruct's 1.6 release the YAML
@@ -30,36 +30,36 @@
  * identity (ssr.config.js, webmanifest) come from ONE block below, so
  * the landing and the docs cannot disagree about who they are.
  */
-const npmUrl = 'https://www.npmjs.com/package/site.config'
+const npmUrl = 'https://www.npmjs.com/package/site-identity'
 
 export default {
   // --- identity -----------------------------------------------------------
-  name: 'Site Config',
-  wordmark: { accent: 'site', rest: '.config' },
+  name: 'Site Identity',
+  wordmark: { accent: 'site', rest: '-identity' },
   badge: '',
   tagline: 'One site identity, validated once.',
   description:
     'defineSite() - the identity contract the shell, the prerenderer and the docs builder all read: validate one file, default the rest, never copy it three times.',
-  url: 'https://site.config.creadev.org',
+  url: 'https://site-identity.creadev.org',
   docsOnly: false,
   // Which registries this tree publishes to: npm is the default, and the
   // publish lane is rendered from the set.
   // refuseZero: the 0.x publish refusal, opt-in. Off, because most projects
   // start at 0.x and the refusal was a family policy, not a safety property.
   release: { publishers: ['npm'], refuseZero: false },
-  repo: 'https://github.com/dhaupin/site.config',
+  repo: 'https://github.com/dhaupin/site-identity',
   npm: npmUrl,
   author: 'dhaupin',
   license: 'MIT',
   keywords:
-    'site, config, schema, identity, defineConfig, struct',
+    'site, identity, config, schema, defineSite, struct',
 
   // AI-crawler policy: prestruct writes dist/robots.txt from this block.
   robots: { aeo: { aiBots: 'allow' } },
 
   // The maker line + org (footer + the docs layout's provenance row).
-  maker: { label: 'site.config', url: 'https://github.com/dhaupin' },
-  org: { name: 'site.config', url: 'https://github.com/dhaupin' },
+  maker: { label: 'site-identity', url: 'https://github.com/dhaupin' },
+  org: { name: 'site-identity', url: 'https://github.com/dhaupin' },
 
   // --- docs ---------------------------------------------------------------
   // docsUrl is the full public docs URL; docsHost is the Jekyll `url` (the
@@ -73,9 +73,9 @@ export default {
 
   docs: {
     enabled: true,
-    title: 'Site Config docs',
-    url: 'https://docs.site.config.creadev.org',
-    host: 'https://docs.site.config.creadev.org',
+    title: 'Site Identity docs',
+    url: 'https://docs.site-identity.creadev.org',
+    host: 'https://docs.site-identity.creadev.org',
     baseurl: '',
   },
 
@@ -120,7 +120,7 @@ export default {
     { label: 'How', to: '/how', group: 'site' },
     { label: 'Kit', to: '/kit', group: 'site' },
     ...(npmUrl ? [{ label: 'npm', href: npmUrl, group: 'out' }] : []),
-    { label: 'GitHub', href: 'https://github.com/dhaupin/site.config', group: 'out' },
+    { label: 'GitHub', href: 'https://github.com/dhaupin/site-identity', group: 'out' },
   ],
   // Footer-only extras (legal + provenance). Keep legal labels smaller than
   // the nav; provenance links belong in the footer, not the header.
@@ -144,7 +144,7 @@ export default {
       priority: '1.0',
       changefreq: 'monthly',
       meta: {
-        title: 'site.config',
+        title: 'site-identity',
         description:
           'defineSite() - the identity contract the shell, the prerenderer and the docs builder all read: validate one file, default the rest, never copy it three times.',
       },
@@ -194,7 +194,7 @@ export default {
       priority: '0.3',
       changefreq: 'yearly',
       meta: {
-        title: 'Terms | site.config',
+        title: 'Terms | site-identity',
         description: 'Terms of use for the shell and this site: what you may build with it, and the warranty it does not carry.',
       },
     },
@@ -203,7 +203,7 @@ export default {
       priority: '0.3',
       changefreq: 'yearly',
       meta: {
-        title: 'Privacy | site.config',
+        title: 'Privacy | site-identity',
         description: 'What this site collects: nothing hidden, no tracking states to find, and no third-party script reading your page.',
       },
     },

@@ -21,8 +21,8 @@ export default function Home() {
         </div>
         <pre className="code">
           <span className="cm"># one identity, checked once</span>{'\n'}
-          npm i <span className="k">site.config</span>{'\n\n'}
-          <span className="k">import</span> {'{ defineSite }'} <span className="k">from</span> <span className="s">'site.config'</span>{'\n\n'}
+          npm i <span className="k">site-identity</span>{'\n\n'}
+          <span className="k">import</span> {'{ defineSite }'} <span className="k">from</span> <span className="s">'site-identity'</span>{'\n\n'}
           <span className="k">export default</span> defineSite({'{'}
           {'\n'}
           {'  '}name: <span className="s">'acme'</span>,{'\n'}

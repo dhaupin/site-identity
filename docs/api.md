@@ -12,7 +12,7 @@ Four exports, no runtime.
 
 ## `defineSite(config)`
 
-Validates, defaults, returns. Throws a `site.config: N error(s):` error listing every failure when the config is invalid.
+Validates, defaults, returns. Throws a `site-identity: N error(s):` error listing every failure when the config is invalid.
 
 ```js
 const site = defineSite({ name: 'acme', url: 'https://acme.example.com' })
@@ -59,7 +59,7 @@ The defaults alone, for a reader that owns its own merge:
 
 ## `slug(name)`
 
-Lowercase, non-alphanumerics collapsed to `-`, no leading or trailing dash: `site.config` becomes `site-config`.
+Lowercase, non-alphanumerics collapsed to `-`, no leading or trailing dash: `Site Identity` becomes `site-identity`.
 
 ## Types
 

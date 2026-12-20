@@ -1,25 +1,25 @@
 ---
 permalink: /
 layout: default
-title: site.config docs
+title: Site Identity docs
 description: One site identity, validated once - install it, wrap your config, keep the check in your test run.
 nav_order: 1
 ---
 
-# site.config
+# Site Identity
 
 One site identity, validated once. `defineSite()` checks the shape of a site identity, fills the obvious defaults, and returns the object - so the shell, the prerenderer and the docs builder read one contract instead of three copies.
 
 ## Install
 
 ```bash
-npm install site.config
+npm install site-identity
 ```
 
 ## Use
 
 ```js
-import { defineSite } from 'site.config'
+import { defineSite } from 'site-identity'
 
 export default defineSite({
   name: 'acme',

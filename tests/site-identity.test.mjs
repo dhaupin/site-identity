@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { defineSite, validateSite, defaultsFor, slug } from '../lib/site.config.mjs'
+import { defineSite, validateSite, defaultsFor, slug } from '../lib/site-identity.mjs'
 
 const base = { name: 'acme', url: 'https://acme.example.com' }
 
@@ -57,7 +57,7 @@ test('every error is reported at once, each naming its field', () => {
   assert.throws(
     () => defineSite({ name: '', url: 'acme.example.com', nav: [{ label: '' }, { label: 'Docs' }], routes: [{ path: 'home' }] }),
     (e) => {
-      assert.match(e.message, /site\.config: 5 error\(s\)/)
+      assert.match(e.message, /site-identity: 5 error\(s\)/)
       for (const field of ['name:', 'url:', 'nav\\[0\\]\\.label:', 'nav\\[1\\]:', 'routes\\[0\\]\\.path:']) {
         assert.match(e.message, new RegExp(field))
       }
@@ -77,7 +77,7 @@ test('a nav entry needs a label and a destination', () => {
 })
 
 test('slug is the default docs path segment', () => {
-  assert.equal(slug('site.config'), 'site-config')
+  assert.equal(slug('site-identity'), 'site-identity')
   assert.equal(slug('Acme Site'), 'acme-site')
 })
 

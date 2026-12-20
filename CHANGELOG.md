@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to site.config.
+All notable changes to site-identity.
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [SemVer](https://semver.org/).
 
@@ -8,7 +8,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), [SemVer](https
 
 ## [0.9.0] - 2026-12-19
 
-The first cut, published by hand from a phone (the recipe is in [docs/release.md](https://docs.site.config.creadev.org/release/)). Trusted Publishing takes over at 1.0.0, where the TypeScript declarations land.
+The first cut, published by hand from a phone (the recipe is in [docs/release.md](https://docs.site-identity.creadev.org/release/)). Trusted Publishing takes over at 1.0.0, where the TypeScript declarations land.
 
 ### Added
 

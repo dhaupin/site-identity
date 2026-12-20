@@ -1,11 +1,11 @@
-# site.config
+# site-identity
 
 One site identity, validated once.
 
-A site is built by more than one tool: a shell that stamps it, a prerenderer that turns it into pages, a docs builder that serves its reference. They all need to know the same few things - the name, the URL, where the docs live, what the nav says - and by default each one is told separately. `site.config` is the one file they read.
+A site is built by more than one tool: a shell that stamps it, a prerenderer that turns it into pages, a docs builder that serves its reference. They all need to know the same few things - the name, the URL, where the docs live, what the nav says - and by default each one is told separately. The identity is the one file they read, and `site-identity` is the package that states its contract.
 
 ```js
-import { defineSite } from 'site.config'
+import { defineSite } from 'site-identity'
 
 export default defineSite({
   name: 'acme',
@@ -54,6 +54,6 @@ Types land in 1.0.0; 0.9 is the contract.
 
 ## Part of the struct family
 
-`site.config` is one small piece of [Creadev](https://creadev.org)'s struct family - shells, engines and packs that share one identity instead of copying it. Start at [creadev.org](https://creadev.org), or read the docs at <https://docs.site.config.creadev.org>.
+`site-identity` is one small piece of [Creadev](https://creadev.org)'s struct family - shells, engines and packs that share one identity instead of copying it. Start at [creadev.org](https://creadev.org), or read the docs at <https://docs.site-identity.creadev.org>.
 
 MIT.

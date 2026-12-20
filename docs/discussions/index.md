@@ -2,7 +2,7 @@
 permalink: discussions/
 layout: default
 title: Release Posts
-description: Release posts for site.config.
+description: Release posts for site-identity.
 ---
 
 # Release posts

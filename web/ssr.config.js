@@ -5,7 +5,7 @@
  * This file is an ADAPTER, not a second source of truth: it imports the one
  * identity file and reshapes it into what prestruct expects (siteUrl, siteName,
  * routes, notFound). prestruct reads exactly what it always read, so the engine
- * needs no change and no engine depends on site.config. Edit site.config.js and
+ * needs no change and no engine depends on Site Identity. Edit site.config.js and
  * pages/seo.js, not this file.
  *
  * Filled by `prestruct build` (inject-brand + prerender): the site's SEO tags

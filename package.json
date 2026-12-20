@@ -1,12 +1,12 @@
 {
-  "name": "site.config",
+  "name": "site-identity",
   "private": false,
   "version": "0.9.0",
   "type": "module",
   "description": "defineSite() - one site identity contract: validate the file, default the rest, read it from the shell, the prerenderer and the docs builder.",
-  "main": "./lib/site.config.mjs",
+  "main": "./lib/site-identity.mjs",
   "exports": {
-    ".": "./lib/site.config.mjs"
+    ".": "./lib/site-identity.mjs"
   },
   "files": [
     "lib"
@@ -21,13 +21,13 @@
   ],
   "author": "dhaupin",
   "license": "MIT",
-  "homepage": "https://site.config.creadev.org",
+  "homepage": "https://site-identity.creadev.org",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dhaupin/site.config.git"
+    "url": "git+https://github.com/dhaupin/site-identity.git"
   },
   "bugs": {
-    "url": "https://github.com/dhaupin/site.config/issues"
+    "url": "https://github.com/dhaupin/site-identity/issues"
   },
   "scripts": {
     "test": "node --test",
