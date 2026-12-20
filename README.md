@@ -54,6 +54,6 @@ Types land in 1.0.0; 0.9 is the contract.
 
 ## Part of the struct family
 
-`site-identity` is one small piece of [Creadev](https://creadev.org)'s struct family - shells, engines and packs that share one identity instead of copying it. Start at [creadev.org](https://creadev.org), or read the docs at <https://docs.site-identity.creadev.org>.
+`site-identity` is one small piece of [Creadev](https://creadev.org)'s struct family - shells, engines and packs that share one identity instead of copying it. Start at [creadev.org](https://creadev.org), or read the docs at <https://docs.creadev.org/site-identity>.
 
 MIT.

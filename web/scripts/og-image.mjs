@@ -15,7 +15,7 @@
  *   npm i --no-save @resvg/resvg-js dejavu-fonts-ttf
  *   node scripts/og-image.mjs
  *
- * Flags (defaults are the site.config identity; every value is brand data):
+ * Flags (defaults are the site identity; every value is brand data):
  *   --mark <path>   brand-mark.json   (default web/scripts/brand-mark.json)
  *   --out <path>    png output        (default web/public/og-image.png)
  *   --paper/--surface/--raised/--ink/--soft/--accent/--line <hex>  token overrides
@@ -41,6 +41,8 @@ const ssr = (await import(path.join(REPO, 'web', 'ssr.config.js'))).default
 const siteName = ssr.siteName || 'site'
 const tagline = ssr.tagline || ''
 const siteUrl = (ssr.siteUrl || '').replace(/^https?:\/\//, '')
+// The package label on the card is the repo's own manifest, never a literal.
+const pkgName = JSON.parse(fs.readFileSync(path.join(REPO, 'package.json'), 'utf8')).name
 
 // The token palette (defaults match the shell's dark :root block).
 const P = flag('--paper') || '#10131a'
@@ -83,7 +85,7 @@ const svg = `
   <text x="270" y="196" font-family="DejaVu Sans" font-size="72" font-weight="bold" fill="${INK}">${siteName}</text>
   <text x="270" y="246" font-family="DejaVu Sans" font-size="26" fill="${SOFT}">${tagline}</text>
   <text x="120" y="420" font-family="DejaVu Sans" font-size="24" fill="${SOFT}">${siteUrl}</text>
-  <text x="120" y="470" font-family="DejaVu Sans" font-size="20" fill="${SOFT}">site.config</text>
+  <text x="120" y="470" font-family="DejaVu Sans" font-size="20" fill="${SOFT}">${pkgName}</text>
 </svg>`
 
 const png = new Resvg(svg, {

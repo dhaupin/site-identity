@@ -28,6 +28,6 @@ export default defineSite({
 })
 ```
 
-`defineSite()` throws with every error named, so a wrong identity fails the build that imports it. If a reader loads the file another way, [validate it in a test](/api/).
+`defineSite()` throws with every error named, so a wrong identity fails the build that imports it. If a reader loads the file another way, [validate it in a test](/site-identity/api/).
 
-Next: the [API reference](/api/), and [how this package releases](/release/).
+Next: the [API reference](/site-identity/api/), and [how this package releases](/site-identity/release/).

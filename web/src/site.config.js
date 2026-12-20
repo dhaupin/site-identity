@@ -42,9 +42,9 @@ const site = {
   "docs": {
     "enabled": true,
     "title": "Site Identity docs",
-    "url": "https://docs.site-identity.creadev.org",
-    "host": "https://docs.site-identity.creadev.org",
-    "baseurl": ""
+    "url": "https://docs.creadev.org/site-identity",
+    "host": "https://docs.creadev.org",
+    "baseurl": "/site-identity"
   },
   "layout": {
     "kit": "default"
