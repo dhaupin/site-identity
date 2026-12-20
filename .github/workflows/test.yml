@@ -78,6 +78,12 @@ jobs:
       - name: packstruct lint packs/
         run: npm run lint:packs
 
+      # Task keys (T<number>-<LANE>-<nonce>): duplicate keys, a base key with
+      # two nonces, a recent key with no lane or no nonce, or an artifact in
+      # labs/reports or labs/data with no row in labs/TASKS.md.
+      - name: Task keys (npm run lint:tasks)
+        run: npm run lint:tasks
+
       # crashtest: armed, but wakes only when YOUR site has a target. `crashtest
       # run` with no crashtest.config.js is a hard exit 2 (missing config = "the
       # run is wrong", never a pass), so the arm gate is the config's existence.

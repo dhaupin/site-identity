@@ -42,7 +42,9 @@
     "update": "coreforge update",
     "update:check": "coreforge update --check",
     "prepublishOnly": "npm test && npm run check && npm run sync:check",
-    "doctor": "coreforge doctor"
+    "doctor": "coreforge doctor",
+    "task:id": "python3 scripts/task_ids.py next --lane SI",
+    "lint:tasks": "python3 scripts/task_ids.py check"
   },
   "engines": {
     "node": ">=20.19"
