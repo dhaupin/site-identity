@@ -1,0 +1,17 @@
+# Docs nav (freestruct menu layer format).
+# URLs are BASEURL-RELATIVE: the layout prefixes site.baseurl, so the same
+# nav.yml works on any deploy path without editing.
+
+- title: Getting Started
+  items:
+  - title: Overview
+    url: /
+
+- title: Reference
+  items:
+  - title: API
+    url: /api/
+  - title: Release
+    url: /release/
+  - title: CLI
+    url: /shell-cli/
