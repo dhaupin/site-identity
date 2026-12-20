@@ -151,15 +151,17 @@ jobs:
         env:
           JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # The docs half now gets the two audits the web half gets, over the bytes
-      # Jekyll emitted. check-head refuses the split signature (an unclosed
-      # comment before </head>, which moves an injector's anchor); check-shipped
-      # runs poststruct's core + prose rules over docs/_site. Both take
-      # --root/--dist, so the audit reads the docs output without moving the
-      # gate or planting a config: --root stays the repo so the site's own
-      # poststruct devDependency is the tool that runs.
+      # check-head runs over the bytes Jekyll emitted, BEFORE freestruct: it
+      # refuses the split signature (an unclosed comment before </head>), which
+      # is exactly what would move freestruct's injection anchor into the
+      # comment. That failure is only visible pre-injection, so this is the one
+      # place it can be caught.
+      #
+      # poststruct is deliberately NOT run here. The docs layout carries title +
+      # description only; canonical, OG, Twitter and JSON-LD are freestruct's
+      # missing-only surface, filled after the bake in the docs lane. Auditing
+      # raw docs/_site therefore reports 28 missing-tag warnings on pages that
+      # are complete as deployed - a false red. The audit that grades the docs
+      # bytes runs in the deploy lane, after freestruct, on the same commits.
       - name: Docs head audit (check-head over docs/_site)
         run: node node_modules/coreforge/lib/gates/check-head.cjs --root . --dist docs/_site
-
-      - name: Docs shipped audit (poststruct over docs/_site)
-        run: node node_modules/coreforge/lib/gates/check-shipped.cjs --root . --dist docs/_site
