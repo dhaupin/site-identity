@@ -65,3 +65,12 @@ Receipts: tarball 5 files / 15.5 kB unpacked; `npm test` 16/16 (the census leg k
 - **A false red, caught by reading the stage.** The first cut of this lane also ran poststruct over `docs/_site` and failed 28 times on missing canonical/OG/Twitter. The docs layout deliberately carries title + description only - **freestruct fills the rest after the bake**. The audit was reading the wrong stage, so it was removed, and the reason is written where the step would be. `check-head` over the same bytes stays: it passed 11 pages and it is the only place the split signature (an unclosed comment before `</head>`, which moves freestruct's injection anchor) is visible.
 
 Receipts: `test` green with the eyestruct + docs-head steps running (not skipped); `sync:check` PASS; `doctor` 0 fails; `check` 31 gates ran; build 8/8.
+
+### Addendum: the roster change, prepared and validated
+
+Two upstream branches are ready but not pushed (they change governed family data, so they wait on a go):
+
+- **railyard** `ed37b2d` - `packs/public/family/members/site-identity.json` (`id: site-identity`, name `Site Identity`, role `product`, url `https://site-identity.creadev.org`, repo `dhaupin/site-identity`, npm `site-identity`, order `29`, status `Live`, section `open-source`, icon `site-identity`, blurb "The identity contract: one validated site config, read by the shell, the prerenderer and the docs layer.") plus `packs/public/family/compliance/site-identity.json` (`floors` `>=20.19` both, `version.repo` `1.0.0`). `node scripts/check-railyard.cjs` PASS, 30 members; `refresh-compliance --dir` reports this record "already true".
+- **govstruct** `ca19057` - `members/site-identity.json` + the regenerated `family.generated.json`, written by `railyard family sync --dir <govstruct> --confirm`. `npm test` 331 pass; `npm run check` PASS, including "the roster matches the railyard sync receipt". **Merge railyard first**: the fence is a checksum of that manifest.
+
+When they land, re-render here: `govstruct render apps` and refresh the `apps` block from the payload (the block is a transcription, and this file records that).
