@@ -175,7 +175,7 @@ const site = {
       "changefreq": "yearly",
       "meta": {
         "title": "Terms | site-identity",
-        "description": "Terms of use for the shell and this site: what you may build with it, and the warranty it does not carry."
+        "description": "The package is MIT and this site is documentation served as-is - the whole agreement, in two paragraphs."
       }
     },
     {
@@ -184,7 +184,7 @@ const site = {
       "changefreq": "yearly",
       "meta": {
         "title": "Privacy | site-identity",
-        "description": "What this site collects: nothing hidden, no tracking states to find, and no third-party script reading your page."
+        "description": "No account, no analytics script, no cookies: two localStorage keys hold your theme, and the hosts keep their own request logs."
       }
     }
   ],

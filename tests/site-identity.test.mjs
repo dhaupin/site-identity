@@ -90,3 +90,35 @@ test('defaultsFor is exposed for a reader that owns its own merge', () => {
     org: { name: 'acme', url: 'https://acme.example.com' },
   })
 })
+
+test('a name that slugs to "" cannot take the default docs path', () => {
+  assert.throws(
+    () => defineSite({ name: '日本語', url: 'https://acme.example.com', docs: { host: 'https://docs.acme.example.com' } }),
+    /docs\.baseurl: the name slugs to ""/,
+  )
+  const explicit = defineSite({ name: '日本語', url: 'https://acme.example.com', docs: { host: 'https://docs.acme.example.com', baseurl: '/jp' } })
+  assert.equal(explicit.docs.url, 'https://docs.acme.example.com/jp')
+})
+
+test('a trailing slash on the url is named as the thing to drop', () => {
+  assert.throws(
+    () => defineSite({ name: 'acme', url: 'https://acme.example.com/' }),
+    /got "https:\/\/acme\.example\.com\/" \(drop the trailing slash\)/,
+  )
+})
+
+test('the identity block a caller passed in is not mutated by the defaults', () => {
+  const docs = { host: 'https://docs.acme.example.com' }
+  defineSite({ ...base, docs })
+  assert.deepEqual(docs, { host: 'https://docs.acme.example.com' })
+})
+
+test('the two manifests carry one version, and the changelog has an entry for it', async () => {
+  const { readFileSync } = await import('node:fs')
+  const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'))
+  const root = read('../package.json')
+  const web = read('../web/package.json')
+  assert.equal(root.version, web.version, 'package.json and web/package.json must move together')
+  const changelog = readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8')
+  assert.match(changelog, new RegExp(`^## \\[${root.version.replace(/\./g, '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}$`, 'm'))
+})

@@ -22,9 +22,9 @@ export default defineSite({
 
 ## What it checks
 
-- `name` and `url` are the identity: both required, and the URL must be an http(s) origin.
+- `name` and `url` are the identity: both required, and the URL must be an http(s) origin with no trailing slash.
 - `docs.host` must carry its scheme. A scheme-less host turns every internal doc link into a broken relative path, and that failure lands at deploy time, far from the typo.
-- `docs.baseurl` is `""` for a root mount or `/sub` for a deploy path - never a trailing slash.
+- `docs.baseurl` is `""` for a root mount or `/sub` for a deploy path - never a trailing slash. Left unset it defaults to `/<slug(name)>`, so a name that slugs to nothing has to say the path itself.
 - `nav` entries need a `label` and a `to` (an internal route) or an `href` (an external surface).
 - `routes` entries need a `path` that starts with `/`.
 

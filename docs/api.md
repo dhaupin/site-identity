@@ -34,13 +34,14 @@ validateSite({ name: '', url: 'acme.example.com' })
 ### The checks
 
 - `name`: required, a non-empty string.
-- `url`: required, an http(s) origin.
+- `url`: required, an http(s) origin. A trailing slash is refused with the fix in the message, because the origin is what the canonical tags are built from.
 - `description` / `author`: non-empty when present.
 - `repo`: an http(s) URL when present.
 - `docs.host`: an http(s) origin. The scheme is required, because a scheme-less host turns every internal doc link into a broken relative path.
 - `docs.baseurl`: `""` (a root mount) or `/sub` (a deploy path); no trailing slash.
 - `docs.url`: an http(s) URL when present.
 - `docs`: needs a `host` or a `url`.
+- `docs.baseurl`: when `docs.host` is given and no baseurl is, the name must slug to something - a name with no ASCII letters or digits would default the path to `/`, so that case asks for an explicit `docs.baseurl`.
 - `nav[i]`: a `label` and a `to` or an `href`.
 - `routes[i].path`: starts with `/`.
 
