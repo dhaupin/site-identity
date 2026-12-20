@@ -64,4 +64,15 @@ Lowercase, non-alphanumerics collapsed to `-`, no leading or trailing dash: `Sit
 
 ## Types
 
-0.9.0 ships the contract as JavaScript. The TypeScript declarations land in 1.0.0.
+The package ships its own declarations (`lib/site-identity.d.ts`), wired through the `types` condition in `exports`, so an editor completes the field names with no `@types` package to install:
+
+```ts
+import { defineSite, type SiteConfig, type DefinedSite } from 'site-identity'
+
+const config: SiteConfig = { name: 'acme', url: 'https://acme.example.com' }
+const site: DefinedSite = defineSite(config)
+site.description // string - the default is filled
+site.docs?.url   // string | undefined - only when a docs block was given
+```
+
+`name` and `url` are required at the type level as they are at runtime. Every interface carries an index signature, because a site's identity holds brand data this package does not own: an extra key passes through and only the fields the package reads are named.

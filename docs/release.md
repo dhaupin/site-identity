@@ -27,20 +27,21 @@ The script refuses a tree with no `package.json`, a staging root on shared stora
 
 ## 1.0.0 - Trusted Publishing (OIDC)
 
-Once 0.9.0 exists on npm:
+The lane is armed as of 1.0.0: `release: { publishers: ['npm'], refuseZero: false, tagTrigger: true }` in `site.config.js`, rendered into `publish.yml` by `coreforge publish declare`. From here a `v*` tag is the release, and authentication is OIDC - there is no publish token in the tree, the environment, or a secret store.
 
-1. Arm the tag trigger: `release: { publishers: ['npm'], refuseZero: false, tagTrigger: true }` in `site.config.js`, then `npm run sync`. Until this line exists the lane is `workflow_dispatch` only, so tagging 0.9.0 pushes nothing (which is what we want - 0.9.0 is cut by hand).
-2. On npmjs.com, open the package settings and add a trusted publisher: repository `dhaupin/site-identity`, workflow `publish.yml`, environment `npm`.
-3. Bump `package.json` and `web/package.json` to `1.0.0`, add the CHANGELOG entry, and run the battery (`npm test`, `npm run check`, `npm run sync:check`).
-4. Tag and push:
+The runbook for the next cut:
+
+1. Bump `package.json` and `web/package.json` together, add the CHANGELOG entry and the release post, then run the battery: `npm test`, `npm run check`, `npm run sync:check`.
+2. Confirm the npm trusted publisher names repository `dhaupin/site-identity`, workflow `publish.yml`, environment `npm`.
+3. Tag and push:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag vX.Y.Z
+git push origin vX.Y.Z
 ```
 
 The lane refuses a tag that disagrees with the packaged version and refuses a 0.x cut, so the tag is the release.
 
-## What 1.0.0 adds
+## What 1.0.0 added
 
-0.9.0 ships the contract as JavaScript. 1.0.0 adds the TypeScript declarations (`lib/site-identity.d.ts` plus the `types` condition in `exports`) so editors complete the field names - the one change held back so the first OIDC release has a reason to be 1.0.
+The TypeScript declarations: `lib/site-identity.d.ts` plus the `types` condition in `exports`, so an editor completes the field names and `name`/`url` are required at the type level as they are at runtime. The declarations were held back from 0.9.0 on purpose - the first OIDC release should have a reason to be 1.0.

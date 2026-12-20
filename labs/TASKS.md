@@ -44,3 +44,15 @@ The tree now documents itself instead of the shell it was stamped from:
 - **The prose gate caught the family page.** `SHIPPED: FAIL (poststruct refused the baked tree)` on one line: a source filename used as link text. `poststruct` wants it in code or gone, which is the gate doing its job on the first draft rather than on a reader.
 
 Receipts: `npm run build --prefix web` -> `8/8 pages rendered`; `coreforge check` 0 (all gates PASS); `sync --check` current; `npm test` 12/12.
+
+## T257-SI-B63DW 2026-12-20 - the 1.0.0 cut: declarations, and the tag as the release
+
+The contract did not move; what a reader can lean on did.
+
+- **The declarations were proved against a packed install, not the working tree.** `npm pack`, install the tarball into an empty project, then `tsc --noEmit --strict --module nodenext --moduleResolution nodenext` over a consumer that uses all four exports, both type helpers, an extra brand key, and a `// @ts-expect-error` on a config missing `name`/`url`. A declaration that only typechecks in the repo it lives in proves nothing about the `exports` map.
+- **The `exports` map became an object** (`types` / `import` / `default`) and the runtime still resolves through it - checked by importing `site-identity` from the packed install, not from a relative path.
+- **Every interface keeps an index signature.** The identity a site actually writes carries `theme`, `apps`, `release`, `robots` and legal blocks this package does not own; a closed type would reject the very file it exists to validate. The honest limit is written down in the post: completion works, a typo in an unknown key is not caught.
+- **The lane is armed.** `tagTrigger: true` on the identity's `release` block, then `coreforge publish declare` (the renderer) and `coreforge sync`; `publish declare --check` PASS. `sync` alone does NOT re-render that lane - the first attempt left `on: workflow_dispatch` in place and the check named the verb that fixes it.
+- **Two edges paid for by the pass before the cut**, both now tests: a name with no ASCII letters or digits defaulted `docs.baseurl` to `/`, and a trailing-slash `url` was refused without naming the fix.
+
+Receipts: tarball 5 files / 15.5 kB unpacked; `npm test` 16/16 (the census leg keeps both manifests equal and refuses a version with no dated CHANGELOG heading); `coreforge check` 0; `sync --check` current; `publish declare --check` PASS; build `8/8 pages rendered`. The tag itself is held until the npm trusted publisher names this repo, workflow `publish.yml`, environment `npm` - a tag that fails auth is a red release for no reason.

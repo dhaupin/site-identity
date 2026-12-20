@@ -50,7 +50,7 @@ A value you set is never replaced.
 - `defaultsFor(config)` - just the defaults, for a reader that owns its own merge.
 - `slug(name)` - the path segment the docs default uses.
 
-Types land in 1.0.0; 0.9 is the contract.
+TypeScript declarations ship with the package: the four functions, `SiteConfig`, `SiteDefaults` and `DefinedSite`, with `name` and `url` required at the type level too.
 
 ## Part of the struct family
 
