@@ -27,9 +27,10 @@ The script refuses a tree with no `package.json`, a staging root on shared stora
 
 Once 0.9.0 exists on npm:
 
-1. On npmjs.com, open the package settings and add a trusted publisher: repository `dhaupin/site-identity`, workflow `publish.yml`, environment `npm`.
-2. Bump `package.json` and `web/package.json` to `1.0.0`, add the CHANGELOG entry, and run the battery (`npm test`, `npm run check`, `npm run sync:check`).
-3. Tag and push:
+1. Arm the tag trigger: `release: { publishers: ['npm'], refuseZero: false, tagTrigger: true }` in `site.config.js`, then `npm run sync`. Until this line exists the lane is `workflow_dispatch` only, so tagging 0.9.0 pushes nothing (which is what we want - 0.9.0 is cut by hand).
+2. On npmjs.com, open the package settings and add a trusted publisher: repository `dhaupin/site-identity`, workflow `publish.yml`, environment `npm`.
+3. Bump `package.json` and `web/package.json` to `1.0.0`, add the CHANGELOG entry, and run the battery (`npm test`, `npm run check`, `npm run sync:check`).
+4. Tag and push:
 
 ```bash
 git tag v1.0.0
