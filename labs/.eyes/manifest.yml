@@ -1,0 +1,13 @@
+# The visual memory's pin and matrix. No canon exists yet: the first ratify row
+# is cut by the family's eyes-ratify lane (a push battery proposes, it never
+# cuts canon), so `eyestruct gate` runs clean on an empty ledger until then.
+# The pin names the environment that canon MUST be cut in.
+pin:
+  browser-image: local-chrome@154.0.8037.57
+  renderer: resvg@2.6.2
+routes:
+  - path: /          view: desktop-1280-dark  theme: dark  viewport: 1280x800
+  - path: /          view: tablet-1024-light   theme: light viewport: 1024x768
+  - path: /why/      view: desktop-1280-dark  theme: dark  viewport: 1280x800
+  - path: /family/   view: desktop-1280-dark  theme: dark  viewport: 1280x800
+  - path: /kit/      view: desktop-1280-dark  theme: dark  viewport: 1280x800
