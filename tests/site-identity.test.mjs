@@ -122,3 +122,33 @@ test('the two manifests carry one version, and the changelog has an entry for it
   const changelog = readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8')
   assert.match(changelog, new RegExp(`^## \\[${root.version.replace(/\./g, '\\.')}\\] - \\d{4}-\\d{2}-\\d{2}$`, 'm'))
 })
+
+// The url is an origin, and every consumer joins it: prestruct bakes
+// canonical/og:url, freestruct builds the sitemap, coreforge lands docs.host
+// verbatim in _config.yml. A shape that carries more than an origin publishes
+// the extra (credentials, most of all) or composes a link that cannot resolve.
+test('a url carrying credentials, a query, a fragment or a path is refused, with the reason', () => {
+  const base = { name: 'Acme', url: 'https://example.com' }
+  const cases = [
+    ['https://u:p@example.com', /carries credentials/],
+    ['https://example.com?a=1', /carries a query/],
+    ['https://example.com#top', /carries a fragment/],
+    ['https://example.com/sub', /carries a path/],
+  ]
+  for (const [url, why] of cases) {
+    const errors = validateSite({ ...base, url })
+    assert.equal(errors.length, 1, `${url}: ${JSON.stringify(errors)}`)
+    assert.match(errors[0], why, url)
+  }
+})
+
+test('an origin with a port is still an origin, for the site and for a preview docs host', () => {
+  assert.deepEqual(validateSite({ name: 'Acme', url: 'http://localhost:4000' }), [])
+  assert.deepEqual(validateSite({ name: 'Acme', url: 'https://example.com', docs: { host: 'http://localhost:4000', baseurl: '' } }), [])
+})
+
+test('a docs.host with credentials is refused in the same words as the site url', () => {
+  const errors = validateSite({ name: 'Acme', url: 'https://example.com', docs: { host: 'https://u:p@docs.example.com' } })
+  assert.equal(errors.length, 1)
+  assert.match(errors[0], /^docs\.host: .*carries credentials/)
+})
