@@ -94,3 +94,12 @@ When they land, re-render here: `govstruct render apps` and refresh the `apps` b
 - **freestruct** (PR #103, merged to `staging`): new `site.config.js`, exact devDependency, `test/site-identity.test.cjs` wired into `npm test`. The leg holds `docs/freestruct.config.yml`'s `site:` block and `_config.yml`'s title + mount to the identity. Battery + docs build green.
 - **prestruct** (PR #183, merged to `staging`): new `site.config.js`, exact devDependency, `tests/site-identity.test.mjs` (485 tests pass). The leg holds `example/ssr.config.js` and `docs/_config.yml` to the identity; `js-yaml` became an explicit devDependency because a test now reads the docs config.
 - **Both legs exclude the docs meta description on purpose.** `_config.yml`'s description describes the docs pages and is sized for the meta window; the identity's is the site's one line. Comparing them would force one of the two files to lie - the kind of "consistency" that produces a wrong value.
+
+## T262-SI-PZFYQ 2026-12-21 - the url is an origin, and the reason is named
+
+- **Issue #2 closed in the package, not in the shell.** `url` and `docs.host` were checked as "an http(s) string with no space or slash", so `https://u:p@example.com`, `?a=1` and `#top` all passed - and every consumer joins the value: prestruct bakes `canonical`/`og:url`, freestruct builds the sitemap, coreforge lands `docs.host` verbatim in `_config.yml`. Credentials published on every page is the worst shape a config validator can wave through.
+- **One regex, one diagnosis.** `ORIGIN = /^https?:\/\/[A-Za-z0-9.-]+(?::\d{1,5})?$/`, plus `originReason()` so the message names what to remove instead of the old catch-all "must carry a scheme" (which told a reader with `https://example.com/sub` to add a scheme it already had). Ports stay legal: `http://localhost:4000` is a preview, for the site and for `docs.host`.
+- **The rule stops at the host.** `docs.url` is `host + baseurl` by construction, so a path there is the mount, not a mistake.
+- Receipts: `npm test` 19/19 (three new legs: the four refused shapes each matching its reason, a ported origin passing, credentials in `docs.host` in the same words); `coreforge check` 0; `sync:check` PASS.
+- **Not tagged.** The change sits under `[Unreleased]` at 1.0.0 - the cut is the maintainer's call.
+

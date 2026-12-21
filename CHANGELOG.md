@@ -6,6 +6,13 @@ Format: [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and this
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-21
+
+### Fixed
+
+- `url` and `docs.host` are origins now, and a value that carries more is refused with the reason (#2). `https://u:p@example.com` used to pass: every consumer joins the url, so prestruct baked the credentials into each page's `canonical` and `og:url` and freestruct into the sitemap. `#top` and `?a=1` passed too, and composed into `https://example.com#top/why/`, which cannot resolve. A path is refused as a path, not as a missing scheme - the old message told a reader with `https://example.com/sub` to add a scheme it already had.
+- A port is still an origin (`http://localhost:4000` is a legitimate preview), and the rule is applied to `docs.host`, not to the composed `docs.url` - the mount is a path on purpose.
+
 ## [1.0.0] - 2026-12-20
 
 1.0.0 is the typed cut, and the one where the tag becomes the release. The contract does not move: the four exports, the defaults and the checks are 0.9.0's, and a caller who installed 0.9.0 has nothing to change. What 1.0.0 adds is what a reader can lean on.
