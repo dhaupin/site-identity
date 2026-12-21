@@ -1,7 +1,7 @@
 {
   "name": "site-identity",
   "private": false,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "defineSite() - one site identity contract: validate the file, default the rest, read it from the shell, the prerenderer and the docs builder.",
   "main": "./lib/site-identity.mjs",
